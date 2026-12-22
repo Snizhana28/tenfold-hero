@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenfold, the e-bike that folds in ten seconds</title>
+<meta name="description" content="A city e-bike that folds in ten seconds and stands by your door">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tenfold">
+<meta property="og:title" content="Tenfold — The city e-bike that folds in ten seconds">
+<meta property="og:description" content="Explore the 3D bike, choose a finish and watch Tenfold fold from 165 cm to 95 cm.">
+<meta property="og:image" content="/assets/tenfold-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acid green Tenfold city e-bike in profile against a silver background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/assets/tenfold-og.jpg">
+<meta name="theme-color" content="#eef0f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23b4e600' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/tenfold.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="entering">
+<div id="loader" role="status">
+  <div class="shutter left"></div><div class="shutter right"></div>
+  <div class="loaderMark">
+    <svg viewBox="0 0 38 30" aria-hidden="true"><path d="M5 1H37L32 9H23L11 29H1L13 9H0Z"/><path class="fin" d="M25 12H34L24 29H15Z"/></svg>
+  </div>
+  <div class="loadingLine"><span>Tenfold</span><i aria-hidden="true"></i><span>Loading 3D</span></div>
+  <div class="loadError" hidden>Unable to load the 3D bike. <a href="">Try again ↗</a></div>
+</div>
+<div class="hero" id="hero" inert>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="turn" id="turn" role="slider" tabindex="0" aria-label="Turn the bike" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" aria-valuetext="Side view"></div>
+  <p class="sr" id="status" role="status">Loading the bike…</p>
+
+  <header class="nav">
+    <a class="logo" href="#" aria-label="Tenfold, home" translate="no"><svg class="monogram" viewBox="0 0 38 30" aria-hidden="true"><path d="M5 1H37L32 9H23L11 29H1L13 9H0Z"/><path class="blade" d="M25 12H34L24 29H15Z"/></svg>Tenfold</a>
+    <nav id="menu" class="links" aria-label="Main">
+      <a href="#">The bike</a><a href="#">How it folds</a><a href="#">Test ride</a><a href="#">Support</a>
+    </nav>
+    <a class="aside" href="#"><svg class="locate" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 0v6m0 12v6M0 12h6m12 0h6"/><circle cx="12" cy="12" r="2"/></svg>Find a store</a>
+    <button type="button" id="menuToggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <h1 class="sr">Tenfold</h1>
+    <p class="sub"><span class="ln"><i>The city e-bike</i></span><span class="ln"><i>that folds in</i></span><span class="ln"><i>ten seconds</i></span></p>
+    <div class="buy">
+      <button class="cta" id="open" type="button" aria-disabled="true"><span>Preorder for €100</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span></button>
+      <span class="note">Ships April&nbsp;2027</span>
+    </div>
+  </main>
+
+  <div id="rotateTip" aria-hidden="true"><span>↔</span> Drag to rotate</div>
+  <div class="dim" id="dim" aria-hidden="true"><b id="len">165 cm</b></div>
+
+  <p class="gesture">↔ &nbsp; Swipe to rotate</p>
+  <div class="foot">
+    <dl class="specs">
+      <div><dt>Weight</dt><dd>15.9 <small>kg</small></dd></div>
+      <div><dt>Range</dt><dd>70 <small>km</small></dd></div>
+      <div class="paint"><dt id="paintName">Acid</dt><dd><div class="set" role="radiogroup" aria-label="Frame colour">
+        <label><input type="radio" name="paint" value="graphite"><i style="--c:#5f6467"></i><span class="sr">Graphite</span></label>
+        <label><input type="radio" name="paint" value="silver"><i style="--c:#cdd1d3"></i><span class="sr">Silver</span></label>
+        <label><input type="radio" name="paint" value="acid" checked><i style="--c:#c8ff00"></i><span class="sr">Acid</span></label>
+      </div></dd></div>
+    </dl>
+    <button class="fold" id="fold" type="button">
+      <span class="foldCopy"><span id="foldLabel">Fold it</span><span id="clock" aria-hidden="true">00:10</span></span>
+      <svg viewBox="0 0 60 60" aria-hidden="true">
+        <circle class="disc" cx="30" cy="30" r="30"/>
+        <circle class="orbit" cx="30" cy="30" r="26" pathLength="100"/>
+        <circle id="arc" cx="30" cy="30" r="26" pathLength="100" transform="rotate(-90 30 30)"/>
+        <path id="play" d="M25 21.5Q25 20 26.5 21L40 29Q41.5 30 40 31L26.5 39Q25 40 25 38.5Z"/>
+        <path id="pause" d="M23 21h5v18h-5zm9 0h5v18h-5z"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <form method="dialog" id="form" novalidate>
+    <button class="x" id="close" type="button" aria-label="Close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+    </button>
+    <h2 id="sheetTitle">Preorder Tenfold</h2>
+    <p id="sheetText">Save a preorder draft on this device. No payment will be taken and no order will be placed.</p>
+    <strong id="choice"></strong><label for="email">Email</label>
+    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@work.com…" aria-describedby="err">
+    <span class="err" id="err" role="alert"></span>
+    <button class="cta" type="submit">Save draft</button>
+  </form>
+</dialog>
+<script type="importmap">{"imports":{"three":"./vendor/three.js","three/addons":"./vendor/three.js","gsap":"./vendor/gsap.js"}}</script>
+<script type="module">
+  import('./js/main.js').then(module => module.started).catch(error => {
+    console.error(error);
+    const loader = document.getElementById('loader');
+    loader.classList.add('failed');
+    loader.querySelector('.loadError').hidden = false;
+  });
+</script>
+</body>
+</html>
