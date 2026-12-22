@@ -363,9 +363,10 @@ async function start() {
         duration:.82,ease:'power3.inOut'},.09)
       .call(finishLoad,null,.92)
       .addLabel('scene',.36)
-      .to(S, {word:1, duration:1.28, ease:'none'}, 'scene+=0')
+      // Finish the bike fade before drawing any glyph behind its silhouette.
+      .to(S, {reveal:1, duration:.51, ease:'sine.inOut'}, .28)
+      .to(S, {word:1, duration:1.18, ease:'none'}, '>')
       .to('.nav', {autoAlpha:1, duration:.64}, 'scene+=.34')
-      .to(S, {reveal:1, duration:.64, ease:'sine.inOut'}, 'scene+=.23')
       .to(S, {ride:0, duration:1.95, ease:'power2.inOut'}, 'scene+=.18')
       .to('.ln i', {autoAlpha:1, yPercent:0, duration:.83, stagger:.085}, 'scene+=.82')
       .to(S, {glint:1, duration:1.08, ease:'sine.inOut'}, 'scene+=1.02')
